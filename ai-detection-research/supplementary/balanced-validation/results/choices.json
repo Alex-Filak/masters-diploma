@@ -1,0 +1,13 @@
+{
+  "manifest": "367830e3c8f4fd3e0cdd77ada577cd424014f0fb747b6a6b8015bb7d280736bd",
+  "selection_files": {
+    "validation-fusion.csv": "fef2a9c1af3f4f6c235a5df8ad1f90b8babc1c9af129fbf1eb6802533a6f1866",
+    "validation-orders.csv": "a9a307015fde4641663e4310994f08f79c85083bceae0563223feed1a8dae5c7",
+    "validation.csv.gz": "4e90378c68069e95dd1fe37d0a0a7af6063ff465e6d73b80e1a105d2d3fd4938",
+    "validation-views.csv": "292fc0e352acbccd7c43cb4f2ca59dae938cfebf9ec6592f6d667d3716bfc063",
+    "jpeg65-fusion.csv": "f832eb5de7df1cbe67bb9bd2c77e1c891e227d6377f3ef631e03f2c05b544aa8",
+    "jpeg65-orders.csv": "f7a547f660eeafe1d57e7d9d9abae0f539bc16ded194930a02cd136c0d509ca9",
+    "jpeg65.csv.gz": "df9715c9d3cc5e1bc46036939ddd0bf78080e6e357b3bf832322e4af404b517a",
+    "jpeg65-views.csv": "3914b9b2461549459d4a7dac178d4687ccc49f2ef6cedc318c5e9abc8a0fcd46"
+  }
+}

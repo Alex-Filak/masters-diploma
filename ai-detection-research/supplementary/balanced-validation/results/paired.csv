@@ -1,0 +1,4 @@
+comparison,estimate,low,high,replicates
+Recall SwinV2+Effort blend minus SwinV2+Effort logistic,0.021666666666666667,-0.018333333333333313,0.04999999999999999,2000
+Recall SwinV2+Effort+PROBE logistic minus SwinV2+Effort+PROBE blend,0.003333333333333355,-0.04999999999999996,0.024999999999999994,2000
+Calls saved per image for PES versus EPS,0.035833333333333335,0.025,0.04833333333333333,2000

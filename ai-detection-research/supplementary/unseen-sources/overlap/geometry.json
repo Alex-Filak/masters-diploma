@@ -1,0 +1,11 @@
+{
+  "queries": 900,
+  "orientations": 2,
+  "files": 12985,
+  "verified_candidates": 19795,
+  "largest_consensus": 5,
+  "at_least_six": 0,
+  "controls": 120,
+  "retrieved": 118,
+  "confirmed": 117
+}

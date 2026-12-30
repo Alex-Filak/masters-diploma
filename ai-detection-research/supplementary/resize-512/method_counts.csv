@@ -1,0 +1,10 @@
+task,method,n,original,resized,before_jpeg,gained,lost
+face-swap,infoswap,99,18,18,18,0,0
+face-swap,simswap,101,36,36,36,0,0
+generation,flux.2,66,54,54,54,6,6
+generation,gpt-image-2,67,29,24,24,6,11
+generation,nano-banana-2,67,25,11,11,1,15
+local-edit,FLUX_Object,50,13,13,13,0,0
+local-edit,GPT-Image2,50,23,15,14,4,12
+local-edit,NanoBanana2,50,14,4,9,1,11
+local-edit,Step1X-Edit-v1p2,50,16,16,16,0,0

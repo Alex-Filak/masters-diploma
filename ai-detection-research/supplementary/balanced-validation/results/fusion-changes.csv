@@ -1,0 +1,81 @@
+panel,event,tp,fp,generation,face-swap,local-edit
+validation,SwinV2 alone flags,57,27,45,0,12
+validation,Effort alone flags,89,25,3,81,5
+validation,PROBE alone flags,73,24,26,3,44
+validation,Effort+PROBE mean to all mean gained,45,23,35,0,10
+validation,Effort+PROBE mean to all mean lost,83,23,21,23,39
+validation,Effort+PROBE logistic to all logistic gained,55,16,45,0,10
+validation,Effort+PROBE logistic to all logistic lost,33,16,6,8,19
+validation,Effort+PROBE blend to all blend gained,55,16,44,0,11
+validation,Effort+PROBE blend to all blend lost,41,16,7,15,19
+validation,bounded to no bounds gained,2,2,2,0,0
+validation,bounded to no bounds lost,30,2,11,3,16
+validation,Effort+PROBE mean to all logistic gained,47,21,32,7,8
+validation,Effort+PROBE mean to all logistic lost,51,21,18,3,30
+validation,any expert to bounded gained,4,0,3,0,1
+validation,any expert to bounded lost,97,53,18,51,28
+validation,Any expert flags but PROBE cap prevents a positive at matched cutoff,14,6,4,10,0
+jpeg65,SwinV2 alone flags,53,28,34,0,19
+jpeg65,Effort alone flags,84,27,1,79,4
+jpeg65,PROBE alone flags,56,25,13,2,41
+jpeg65,Effort+PROBE mean to all mean gained,42,20,31,0,11
+jpeg65,Effort+PROBE mean to all mean lost,70,20,17,19,34
+jpeg65,Effort+PROBE logistic to all logistic gained,31,12,21,0,10
+jpeg65,Effort+PROBE logistic to all logistic lost,33,12,7,7,19
+jpeg65,Effort+PROBE blend to all blend gained,33,13,21,1,11
+jpeg65,Effort+PROBE blend to all blend lost,32,13,4,10,18
+jpeg65,bounded to no bounds gained,3,1,1,1,1
+jpeg65,bounded to no bounds lost,19,1,5,0,14
+jpeg65,Effort+PROBE mean to all logistic gained,40,21,20,10,10
+jpeg65,Effort+PROBE mean to all logistic lost,49,21,19,2,28
+jpeg65,any expert to bounded gained,0,0,0,0,0
+jpeg65,any expert to bounded lost,101,55,20,49,32
+jpeg65,Any expert flags but PROBE cap prevents a positive at matched cutoff,9,3,0,9,0
+primary,SwinV2 alone flags,234,101,195,2,37
+primary,Effort alone flags,285,101,5,239,41
+primary,PROBE alone flags,386,100,60,15,311
+primary,Effort+PROBE mean to all mean gained,373,76,321,8,44
+primary,Effort+PROBE mean to all mean lost,239,76,20,40,179
+primary,Effort+PROBE logistic to all logistic gained,241,53,218,5,18
+primary,Effort+PROBE logistic to all logistic lost,122,53,13,17,92
+primary,Effort+PROBE blend to all blend gained,235,52,210,3,22
+primary,Effort+PROBE blend to all blend lost,133,52,17,26,90
+primary,bounded to no bounds gained,39,21,10,16,13
+primary,bounded to no bounds lost,76,21,14,2,60
+primary,Effort+PROBE mean to all logistic gained,443,74,324,71,48
+primary,Effort+PROBE mean to all logistic lost,156,74,17,1,138
+primary,any expert to bounded gained,1,1,0,0,1
+primary,any expert to bounded lost,247,207,39,80,128
+primary,Any expert flags but PROBE cap prevents a positive at matched cutoff,15,14,4,7,4
+external,SwinV2 alone flags,32,22,20,0,12
+external,Effort alone flags,141,24,0,140,1
+external,PROBE alone flags,106,22,50,0,56
+external,Effort+PROBE mean to all mean gained,39,20,29,0,10
+external,Effort+PROBE mean to all mean lost,144,20,31,77,36
+external,Effort+PROBE logistic to all logistic gained,35,9,29,0,6
+external,Effort+PROBE logistic to all logistic lost,54,9,13,27,14
+external,Effort+PROBE blend to all blend gained,35,10,28,0,7
+external,Effort+PROBE blend to all blend lost,33,10,12,8,13
+external,bounded to no bounds gained,14,6,0,13,1
+external,bounded to no bounds lost,70,6,14,33,23
+external,Effort+PROBE mean to all logistic gained,46,17,29,9,8
+external,Effort+PROBE mean to all logistic lost,53,17,21,12,20
+external,any expert to bounded gained,0,0,0,0,0
+external,any expert to bounded lost,79,46,11,54,14
+external,Any expert flags but PROBE cap prevents a positive at matched cutoff,43,21,0,42,1
+new,SwinV2 alone flags,12,9,10,0,2
+new,Effort alone flags,37,9,0,33,4
+new,PROBE alone flags,25,9,5,2,18
+new,Effort+PROBE mean to all mean gained,13,7,11,0,2
+new,Effort+PROBE mean to all mean lost,33,7,5,18,10
+new,Effort+PROBE logistic to all logistic gained,14,4,13,0,1
+new,Effort+PROBE logistic to all logistic lost,4,4,1,0,3
+new,Effort+PROBE blend to all blend gained,10,4,10,0,0
+new,Effort+PROBE blend to all blend lost,3,4,0,1,2
+new,bounded to no bounds gained,0,1,0,0,0
+new,bounded to no bounds lost,5,1,1,1,3
+new,Effort+PROBE mean to all logistic gained,16,8,11,3,2
+new,Effort+PROBE mean to all logistic lost,11,8,4,0,7
+new,any expert to bounded gained,1,0,1,0,0
+new,any expert to bounded lost,17,18,0,9,8
+new,Any expert flags but PROBE cap prevents a positive at matched cutoff,1,1,0,0,1

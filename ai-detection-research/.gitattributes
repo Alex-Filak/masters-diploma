@@ -1,0 +1,11 @@
+# Preserve the server export and its checksums across checkout platforms.
+results/** -text
+supplementary/** -text
+src/ai_cascade/resources/** -text
+*.csv -text whitespace=cr-at-eol
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.gz binary
+*.npz binary

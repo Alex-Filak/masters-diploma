@@ -1,0 +1,20 @@
+{
+  "sha256": "367830e3c8f4fd3e0cdd77ada577cd424014f0fb747b6a6b8015bb7d280736bd",
+  "reference_files": 11785,
+  "pairs": 600,
+  "pairs_by_method": {
+    "gpt-image-2": 67,
+    "nano-banana-2": 67,
+    "flux.2": 66,
+    "infoswap": 99,
+    "simswap": 101,
+    "FLUX_Object": 50,
+    "GPT-Image2": 50,
+    "NanoBanana2": 50,
+    "Step1X-Edit-v1p2": 50
+  },
+  "rows": 1200,
+  "rejected_attempts": {
+    "near": 4
+  }
+}

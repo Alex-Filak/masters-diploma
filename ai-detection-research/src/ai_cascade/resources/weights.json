@@ -1,0 +1,30 @@
+{
+  "omniaid-face-yunet.onnx": {
+    "bytes": 232589,
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "omniaid-swin/config.json": {
+    "bytes": 1162,
+    "sha256": "c589bc2ce35f5cda9e978939a3d6e77a0c1f5d83bcd69cf6006e74e8b84b971f"
+  },
+  "omniaid-swin/preprocessor_config.json": {
+    "bytes": 363,
+    "sha256": "e6454a33e41423972799327db81ca10509ac30daf664123591a1dbd8ddf9e470"
+  },
+  "omniaid-swin/model.safetensors": {
+    "bytes": 780886280,
+    "sha256": "3a4439d47a41dc62ef1b4ca5067f2954da0652e8c3ced36705820adc6c1abe31"
+  },
+  "adaptive-image-router/effort-inference-fp32.pt": {
+    "bytes": 1212879318,
+    "sha256": "20bd8028d9ff1883f285ceb27b1bce20a760a650b9084dcb8f0eb5c195c52a23"
+  },
+  "social-local-edit/published-detectors/dinov2-registers-large-config.json": {
+    "bytes": 1003,
+    "sha256": "03eee42f646659a9480f8911a81fdd81efeedd7ff39083c8e36398068daf72f5"
+  },
+  "social-local-edit/published-detectors/DINOv2_best_model_step_34999.pth": {
+    "bytes": 1217679947,
+    "sha256": "c8caa9bad54c029e4d22e1909c4673e46a239d8419a986e0ab461d423a450156"
+  }
+}

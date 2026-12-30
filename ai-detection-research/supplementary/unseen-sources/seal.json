@@ -1,0 +1,27 @@
+{
+  "n": 900,
+  "manifest_sha256": "8bc74a0096a6f3fdceae7314b8b00e9d4c76bacdf0aba117e1e11106b6a5ac93",
+  "historical_records": 14185,
+  "rejected": {
+    "local-edit-size": 4,
+    "face-swap-size": 54
+  },
+  "files": {
+    "evaluate.py": "1a6f092c0b9080438daa68e487e32f70f2b464ca381ea52b7cab84fa728d2df6",
+    "panel.py": "49f32ae7409c3d3cdeffee5149feabf44e5170d3c317e123a791191dac482d12",
+    "scenes.py": "788ddc7e5e39c168e535867014e9ccc066875b227e786b12b9eabc57dea0c306",
+    "edits.py": "22d0d1a16d363f19c7f2e2df61bbb67dea237b7adf0f1bb838212c985f51981c",
+    "fetch.sh": "4a0340b1c40ed844381b92b351ce526434461c38f1699f127a23cc49b9f3a34c",
+    "references.py": "4b46404a440bb5d065fb6b568d72a990e89c29df55fc741bdd3f829f2c7dd208",
+    "../transfer-peers/comparison.csv": "3352ef9819f41d776c6e7328cb80b06d0572e4770f4a68089e49d17ce55bd003",
+    "../cascade-inputs/run.py": "d3187ad61523c9b4672d324f71fe68ee6a7c30deee28f18992ecf1933b6dfe1e",
+    "../../src/ai_cascade/fusion.py": "4a8b905747edffdc3de01329eab11367cacaca45f4852dbe087e30f307d513f5",
+    "../../src/ai_cascade/detector.py": "60fda2b173ca05ddfe070e4c2cc2046bbcf6e76701bf98f6f51fc66d06e5d0a4",
+    "../../src/ai_cascade/experts.py": "7a7b8c141c1e0cb2c17daa2bfc5ef742068c2369fc4ea837d2b3701c682b183a",
+    "../../src/ai_cascade/selector.py": "66d8efebbfa803a498a15ed086851888f2a16ac724873134047359b41a307c02",
+    "../../src/ai_cascade/resources/model.json": "6b3fc58e933d32ebeecca1365aa153c048e7efa3e11a7a8e941e5566df70e199",
+    "../../src/ai_cascade/resources/reference.npz": "5d09cc0d28c065bac0141bcb345fe8496a46d09383e345bc3f67e1038655ccf3",
+    "../../src/ai_cascade/resources/selector.npz": "8d0f0c4c4c016cd1d09b92a3352e9751f5f6b75749bac122180804a7d8f1e358",
+    "../../src/ai_cascade/resources/weights.json": "dbc9d816567303e33034402cfb15db5c8c8fb7fe2732ea9450b7f4c7fd3d63d0"
+  }
+}

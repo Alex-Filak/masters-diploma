@@ -1,0 +1,116 @@
+% English: xelatex -jobname=cascade-stages-en cascade-stages.tex
+% Russian: xelatex -jobname=cascade-stages-ru '\def\russian{1}\input{cascade-stages.tex}'
+% Test replay, frozen bounded fusion. Each input is counted exactly once.
+% Source on server: results/adaptive-image-router/ablation/order-stop-grid/mixture/test-replay.csv.gz
+% label=1, group by family. reference=1 -> assign last expert from mask_PES
+% (4 PROBE, 6 Effort, 5 or 7 SwinV2). reference=0 -> miss at any stage.
+% label=0 and reference=1 -> false alarm by the same last-expert rule.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{Fira Sans}[Numbers=Monospaced]
+\renewcommand{\familydefault}{\sfdefault}
+\ifdefined\russian
+  \newcommand{\Lx}[2]{#2}
+  \pgfkeys{/pgf/number format/use comma}
+\else
+  \newcommand{\Lx}[2]{#1}
+\fi
+\pgfkeys{/pgf/number format/assume math mode=true}
+\definecolor{ink}{HTML}{172639}
+\definecolor{muted}{HTML}{496077}
+\definecolor{divider}{HTML}{C8D4E1}
+\definecolor{probe}{HTML}{145DA9}
+\definecolor{effort}{HTML}{007969}
+\definecolor{swin}{HTML}{704A97}
+\definecolor{miss}{HTML}{E5EBF1}
+\newcommand{\ft}[1]{\sffamily\fontsize{#1}{\fpeval{#1*1.16}}\selectfont}
+\newcommand{\pc}[2]{\pgfmathprintnumber[fixed,precision=1,fixed zerofill,1000 sep={}]{\fpeval{100*(#1)/(#2)}}\%}
+\newcommand{\nn}[1]{\pgfmathprintnumber[fixed,precision=0,1000 sep={\,},min exponent for 1000 sep=3]{#1}}
+\tikzset{
+ every node/.style={inner sep=0bp,outer sep=0bp,text=ink,font=\ft{16}},
+ small/.style={font=\ft{15},text=muted},
+ skey/.style={font=\ft{16}},
+ row/.style={font=\ft{17}\bfseries,align=left,anchor=west},
+ main/.style={font=\ft{22}\bfseries,anchor=east},
+ seg/.style={font=\ft{16}\bfseries},
+ up/.style={font=\ft{14}\bfseries},
+}
+\def\A{213}
+\def\B{811}
+\def\W{598}
+\def\R{922}
+\newcommand{\key}[4]{%
+  \fill[#3] (#1,{#2-6.3}) rectangle ++(12.6,12.6);
+  \node[skey,anchor=west] at ({#1+19},#2) {#4};
+}
+% y, display name, sample size, number of true positives by last expert
+\newcommand{\result}[6]{%
+ \begingroup
+ \def\yy{#1}
+ \edef\pEnd{\fpeval{\A+\W*#4/#3}}
+ \edef\eEnd{\fpeval{\A+\W*(#4+#5)/#3}}
+ \edef\sEnd{\fpeval{\A+\W*(#4+#5+#6)/#3}}
+ \edef\TP{\inteval{#4+#5+#6}}
+ \edef\FN{\inteval{#3-\TP}}
+ \node[row] at (38,\yy) {#2};
+ \fill[probe] (\A,{\yy-20}) rectangle (\pEnd,{\yy+20});
+ \fill[effort] (\pEnd,{\yy-20}) rectangle (\eEnd,{\yy+20});
+ \fill[swin] (\eEnd,{\yy-20}) rectangle (\sEnd,{\yy+20});
+ \fill[miss] (\sEnd,{\yy-20}) rectangle (\B,{\yy+20});
+ \foreach \x in {\pEnd,\eEnd,\sEnd} {\draw[white,line width=1.2bp] (\x,{\yy-20})--(\x,{\yy+20});}
+ \node[seg] at ({(\sEnd+\B)/2},\yy) {\pc{\FN}{#3}};
+ \node[main] at (\R,{\yy-7.5}) {\pc{\TP}{#3}};
+ \node[small,anchor=east] at (\R,{\yy+14.5}) {\nn{\TP}\,/\,\nn{#3}};
+ \ifnum#4=9
+    \draw[probe,line width=1.05bp] ({(\A+\pEnd)/2},{\yy-20})--++(0,-8);
+    \node[up,text=probe] at ({(\A+\pEnd)/2},{\yy-38}) {\pc{#4}{#3}};
+ \else
+    \node[seg,text=white] at ({(\A+\pEnd)/2},\yy) {\pc{#4}{#3}};
+ \fi
+ \ifnum#5=212
+    \node[seg,text=white] at ({(\pEnd+\eEnd)/2},\yy) {\pc{#5}{#3}};
+ \else
+    \edef\dx{\ifnum#5=12 -19\else 0\fi}
+    \draw[effort,line width=1.05bp] ({(\pEnd+\eEnd)/2},{\yy-20})--++(0,-4)--++(\dx,-5);
+    \node[up,text=effort] at ({(\pEnd+\eEnd)/2+\dx},{\yy-39}) {\pc{#5}{#3}};
+ \fi
+ \ifnum#6=267
+    \node[seg,text=white] at ({(\eEnd+\sEnd)/2},\yy) {\pc{#6}{#3}};
+ \else
+    \edef\dx{\ifnum#6=40 19\else 0\fi}
+    \draw[swin,line width=1.05bp] ({(\eEnd+\sEnd)/2},{\yy-20})--++(0,-4)--++(\dx,-5);
+    \node[up,text=swin] at ({(\eEnd+\sEnd)/2+\dx},{\yy-39}) {\pc{#6}{#3}};
+ \fi
+ \endgroup
+}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,line join=round]
+ \path[use as bounding box] (0,0) rectangle (960,540);
+ \fill[white] (0,0) rectangle (960,540);
+ \node[anchor=west,font=\ft{29}\bfseries] at (38,39)
+   {\Lx{Recall by cascade stage}{Recall по этапам каскада}};
+ \node[anchor=west,text=muted,font=\ft{16.5}] at (38,76)
+   {\Lx{Colors show the last expert called before the cascade flagged an image.}%
+       {Цвет показывает, после какого эксперта каскад выявил изменение.}};
+ \node[anchor=west,text=muted,font=\ft{16}\bfseries] at (38,126)
+    {\Lx{Image type}{Тип изображения}};
+ \key{\A}{126}{probe}{\Lx{After PROBE}{После PROBE}}
+ \key{365}{126}{effort}{\Lx{After Effort}{После Effort}}
+ \key{510}{126}{swin}{\Lx{After SwinV2}{После SwinV2}}
+ \key{688}{126}{miss}{\Lx{Missed}{Пропущено}}
+ \node[anchor=east,text=muted,font=\ft{16}\bfseries] at (\R,126) {Recall};
+ \draw[divider,line width=1bp] (38,146)--(\R,146);
+ \result{209}{\Lx{Fully generated}{Генерация}}{1058}{630}{30}{267}
+ \result{293}{\Lx{Face swaps}{Подмена лица}}{400}{9}{212}{24}
+ \result{377}{\Lx{Local edits}{Локальные правки}}{1014}{268}{12}{40}
+ \draw[divider,line width=1bp] (38,423)--(\R,423);
+ \node[row] at (38,458) {\Lx{False positives}{Ложные тревоги}};
+ \key{213}{458}{probe}{\Lx{34 after PROBE}{34 после PROBE}}
+ \key{399}{458}{effort}{\Lx{13 after Effort}{13 после Effort}}
+ \key{578}{458}{swin}{\Lx{46 after SwinV2}{46 после SwinV2}}
+ \node[main] at (\R,450.5) {{\ft{15}\color{muted}FPR}\hspace{7bp}\Lx{4.17}{4,17}\%};
+ \node[small,anchor=east] at (\R,472.5) {93\,/\,2\,231};
+ \node[anchor=west,small] at (38,511) {\Lx{Effort runs only when a face is detected. We measured FPR on 2,231 genuine images.}%
+ {Effort анализирует только найденные лица. Для оценки FPR использовали 2\,231 подлинный снимок.}};
+\end{tikzpicture}
+\end{document}

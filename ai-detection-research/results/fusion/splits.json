@@ -1,0 +1,18 @@
+{
+  "fit": {
+    "views": 2189,
+    "photos": 769
+  },
+  "validation": {
+    "views": 427,
+    "photos": 255
+  },
+  "calibration": {
+    "views": 103,
+    "photos": 103
+  },
+  "test": {
+    "views": 4703,
+    "photos": 3285
+  }
+}

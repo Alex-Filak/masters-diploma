@@ -1,0 +1,11 @@
+# Direct versions for live inference on Linux with CPython 3.11.
+# The server's torch and torchvision builds included the +cu128 suffix. All inference ran on CPU.
+numpy==2.3.2
+scipy==1.17.1
+scikit-learn==1.9.1
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.56.2
+safetensors==0.6.2
+pillow==11.0.0
+opencv-python-headless==4.11.0.86

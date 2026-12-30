@@ -1,0 +1,118 @@
+% XeLaTeX. Define \russian for Russian, \fullensemble for the exhaustive
+% reference, or \routefigure or \estimatefigure for the two detail diagrams.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{Fira Sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+\ifdefined\russian\newcommand{\lang}[2]{#2}\else\newcommand{\lang}[2]{#1}\fi
+\definecolor{ink}{HTML}{172639}
+\definecolor{quiet}{HTML}{495F73}
+\definecolor{accent}{HTML}{145DA9}
+\definecolor{light}{HTML}{EFF5FD}
+\definecolor{edge}{HTML}{8298AE}
+\definecolor{wire}{HTML}{4B6076}
+\newcommand{\ft}[1]{\sffamily\fontsize{#1}{\fpeval{#1*1.17}}\selectfont}
+\tikzset{
+  every node/.style={align=center,inner sep=0pt,text=ink,font=\ft{18}},
+  line/.style={line width=1.6bp,draw=wire,rounded corners=5bp},
+  arr/.style={line,-{Stealth[length=8.5bp,width=7.5bp]}},
+  return/.style={arr,line width=1.9bp,draw=accent},
+  box/.style={draw=edge,fill=white,rounded corners=3bp,line width=1.1bp},
+  control/.style={fill=ink,rounded corners=3bp},
+  caption/.style={font=\ft{16},text=quiet},
+  lab/.style={font=\ft{18}\bfseries},
+  name/.style={font=\ft{20}\bfseries,text=white},
+  sub/.style={font=\ft{15},text=white},
+  detail/.style={text=accent,font=\ft{16}},
+}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,line join=round,line cap=round]
+\ifdefined\routefigure
+\path[use as bounding box] (0,0) rectangle (864,290);
+\node[lab,anchor=west] at (0,135) {\lang{Image}{Изображение}};
+\node[caption,anchor=west] at (0,164) {\lang{EXIF orientation}{Поворот по EXIF}};
+\draw[arr] (132,135)--(165,135);
+\path[control] (166,99) rectangle (300,171);
+\node[name,font=\ft{18}\bfseries] at (233,135) {\lang{Face\\detection}{Поиск лиц}};
+\draw[arr] (300,135)--(335,135);
+\path[box] (336,99) rectangle (464,171);
+\node[lab] at (400,124) {PROBE};
+\node[caption] at (400,148) {\lang{Local edits}{Правки}};
+\draw[arr] (464,135)--(493,135)--(493,45)--(550,45);
+\draw[arr] (464,135)--(493,135)--(493,225)--(774,225)--(774,172);
+\node[caption,fill=white,inner sep=3bp] at (480,16) {\lang{Face detected}{Есть лицо}};
+\node[caption,fill=white,inner sep=3bp] at (615,225) {\lang{No face detected}{Лиц нет}};
+\path[box] (551,9) rectangle (679,81);
+\node[lab] at (615,33) {Effort};
+\node[caption] at (615,57) {\lang{Up to 2 faces}{До двух лиц}};
+\draw[arr] (679,45)--(774,45)--(774,98);
+\path[box] (690,99) rectangle (858,171);
+\node[lab] at (774,124) {SwinV2};
+\node[caption] at (774,148) {\lang{Full image}{Весь кадр}};
+\else\ifdefined\estimatefigure
+\path[use as bounding box] (0,0) rectangle (864,207);
+\node[anchor=west,align=left,font=\ft{17}] at (0,49) {\lang{Known scores}{Известные оценки}};
+\node[anchor=west,align=left,font=\ft{17}] at (0,103) {\lang{Image features}{Признаки снимка}};
+\node[anchor=west,align=left,font=\ft{17}] at (0,158) {\lang{Ranges of missing\\scores}{Диапазоны\\остальных оценок}};
+\draw[line] (180,49)--(194,49)--(194,158)--(180,158) (180,103)--(194,103);
+\draw[arr] (194,103)--(211,103)--(211,49)--(230,49);
+\draw[arr] (194,103)--(211,103)--(211,158)--(230,158);
+\foreach \h in {49,158}{
+  \path[box] (231,\h-35) rectangle (420,\h+35);
+  \draw[arr] (420,\h)--(446,\h)--(446,103)--(471,103);
+}
+\node[lab] at (325,49) {Logistic regression};
+\node[lab] at (325,158) {Gradient boosting};
+\path[box] (472,69) rectangle (593,137);
+\node[lab] at (532,92) {\lang{Mean}{Среднее}};
+\node[caption] at (532,116) {50\,/\,50};
+\draw[arr] (593,103)--(633,103);
+\path[control] (634,51) rectangle (862,155);
+\node[name,font=\ft{18}\bfseries] at (748,75) {\lang{Correction limits}{Пределы поправки}};
+\node[sub] at (748,99) {\lang{relative to PROBE}{к оценке PROBE}};
+\node[sub,font=\ft{18}] at (748,128) {\lang{−0.25 to +1.50}{от −0,25 до +1,50}};
+\else
+\path[use as bounding box] (0,0) rectangle (864,341);
+\node[anchor=west,font=\ft{17}] at (0,151) {\lang{Image}{Изображение}};
+\draw[arr] (\lang{65}{118},151)--(147,151);
+\path[control] (148,110) rectangle (285,192);
+\node[name] at (216.5,139) {Router};
+\ifdefined\fullensemble
+\node[sub,font=\ft{14}] at (216.5,165) {\lang{Eligible experts}{Выбор экспертов}};
+\else
+\node[sub] at (216.5,165) {\lang{Expert selection}{Выбор эксперта}};
+\fi
+\draw[line] (285,151)--(320,151);
+\draw[arr] (320,151)--(320,48)--(354,48);
+\draw[arr] (320,151)--(354,151);
+\draw[arr] (320,151)--(320,254)--(354,254);
+\foreach \h in {48,151,254}{
+  \path[box] (355,\h-32) rectangle (562,\h+32);
+}
+\node[lab] at (458.5,48) {\lang{Local edits}{Локальные правки}};
+\ifdefined\fullensemble
+\node[lab] at (458.5,139) {\lang{Face swaps}{Подмена лица}};
+\node[caption] at (458.5,163) {\lang{If a face is detected}{Если найдено лицо}};
+\else
+\node[lab] at (458.5,151) {\lang{Face swaps}{Подмена лица}};
+\fi
+\node[lab] at (458.5,254) {\lang{Full image generation}{Генерация\\всего кадра}};
+\draw[line] (562,48)--(597,48)--(597,254)--(562,254);
+\draw[arr] (562,151)--(631,151);
+\path[control] (632,110) rectangle (762,192);
+\ifdefined\fullensemble
+\node[name,font=\ft{17}\bfseries] at (697,151) {\lang{Score fusion}{Объединение\\оценок}};
+\else
+\node[name] at (697,139) {Estimator};
+\node[sub] at (697,165) {\lang{Stopping rule}{Условие выхода}};
+\fi
+\draw[arr] (762,151)--(790,151);
+\node[anchor=west,font=\ft{16}] at (799,151) {\lang{Verdict}{Решение}};
+\ifdefined\fullensemble\else
+\draw[return] (697,192)--(697,323)--(216.5,323)--(216.5,193);
+\node[detail,fill=white,inner sep=8bp] at (456,323) {\lang{Request the next expert}{Запрос следующего эксперта}};
+\fi
+\fi\fi
+\end{tikzpicture}
+\end{document}

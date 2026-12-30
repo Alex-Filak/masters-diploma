@@ -1,0 +1,8 @@
+{
+  "manifest": "367830e3c8f4fd3e0cdd77ada577cd424014f0fb747b6a6b8015bb7d280736bd",
+  "code": "b3fa314e9861ed3361aa76e932e2ae1d4bc9f583a599c765953cce1454dce130",
+  "views": 1600,
+  "device": "CPU (one thread)",
+  "torch": "2.8.0+cu128",
+  "seconds": 20441.028855893295
+}
